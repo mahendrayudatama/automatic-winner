@@ -9,7 +9,7 @@ export const sendEmailVerification = async (email: string, token: string) => {
   const confirmLink = `${domain}/auth/new-verification?token=${token}`;
 
   await resend.emails.send({
-    from: "mail@unpushed.online",
+    from: "mail@ts-tm.online",
     to: email,
     subject: "Please verify your email",
     react: ExpenseTrackerVerificationPasswordEmail({
@@ -22,7 +22,7 @@ export const sendPasswordResetEmail = async (email: string, token: string) => {
   const resetLink = `${domain}/auth/new-password?token=${token}`;
 
   await resend.emails.send({
-    from: "mail@unpushed.online",
+    from: "mail@ts-tm.online",
     to: email,
     subject: "Password Reset",
     react: ExpenseTrackerVerificationPasswordEmail({

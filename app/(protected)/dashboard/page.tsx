@@ -1,92 +1,335 @@
-"use client";
-
+import { auth } from "@/auth";
 import MainCardWrapper from "@/components/main/card-wrapper-main";
-import { Overview } from "@/components/main/overview";
 import { RecentSales } from "@/components/main/recent-sales";
 import TeamSwitcher from "@/components/main/team-switcher";
 import { UserNav } from "@/components/main/user-nav";
 import ThemeSwitch from "@/components/theme-switch";
-import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
-import { useSession, signOut } from "next-auth/react";
-import Image from "next/image"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { redirect } from "next/navigation";
+import { getExpenseByCategory } from "@/lib/get-expense-by-category"
+import { ChartPieDonutText } from "@/components/ui/chart-pie-donut-text";
+import { ChartBarDefault } from "@/components/ui/chart-bar-defaault";
+import { DataTable } from "@/components/ui/data-table";
+import { columns } from "@/components/ui/columns";
 
-const DashboardPage = () => {
-    const session = useSession();
-
-    if (session.status !== 'authenticated') {
-        setTimeout(() => { window.location.reload(); }, 10);
-    }
-    const onClick = () => {
-        signOut({});
-    }
-    return (
-        <div>
-            {/* {JSON.stringify(session)} */}
-            <div className="md:hidden">
-                <Image
-                    src="/examples/dashboard-light.png"
-                    width={1280}
-                    height={866}
-                    alt="Dashboard"
-                    className="block dark:hidden"
-                />
-                <Image
-                    src="/examples/dashboard-dark.png"
-                    width={1280}
-                    height={866}
-                    alt="Dashboard"
-                    className="hidden dark:block"
-                />
-            </div>
-            <div className="hidden flex-col md:flex">
-                <div className="border-b">
-                    <div className="flex h-16 items-center px-4">
-                        <TeamSwitcher />
-                        <div className="ml-auto flex items-center space-x-4">
-                            <ThemeSwitch />
-                            <UserNav name={session.data?.user.name as string}
-                                email={session.data?.user.email as string}
-                                logout={signOut}
-                                image={session.data?.user.image} />
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div className="space-y-4 mx-3 mt-3">
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                    <MainCardWrapper
-                        title="Total Expense"
-                        content="₹ 12,000"
-                    />
-                    <MainCardWrapper
-                        title="Total Income"
-                        content="₹ 13,000" />
-                </div>
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-                    <Card className="col-span-4">
-                        <CardHeader>
-                            <CardTitle>Overview</CardTitle>
-                        </CardHeader>
-                        <CardContent className="pl-2">
-                            <Overview />
-                        </CardContent>
-                    </Card>
-                    <Card className="col-span-3">
-                        <CardHeader>
-                            <CardTitle>Recent Sales</CardTitle>
-                            <CardDescription>
-                                You made 265 sales this month.
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <RecentSales />
-                        </CardContent>
-                    </Card>
-                </div>
-            </div>
-        </div>
-    );
+type Payment = {
+  id: string
+  date: string
+  amount: number
+  category: string
+  description: string
 }
+const DashboardPage = async () => {
+
+  const session = await auth();
+  const data = await getExpenseByCategory()
+  const dataTableData: Payment[] = [
+    {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    }, {
+      id: "728ed52f",
+      amount: 34000,
+      date: "2024-06-01",
+      category: "Date",
+      description: "churros",
+    },
+    {
+      id: "489e1d42",
+      date: "2024-06-15",
+      amount: 254000,
+      category: "Belanja",
+      description: "bumbu dapur",
+    },
+  ]
+
+  if (!session?.user) {
+    redirect("/auth/login");
+  }
+
+  return (
+    <div>
+      <div className="hidden flex-col md:flex">
+        <div className="border-b">
+          <div className="flex h-16 items-center px-4">
+            <TeamSwitcher />
+            <div className="ml-auto flex items-center space-x-4">
+              <ThemeSwitch />
+              <UserNav
+                name={session.user.name ?? "Anonymous"}
+                email={session.user.email ?? "no-email"}
+                image={session.user.image}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="mx-3 mt-3 space-y-4">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <MainCardWrapper title="Total Savings" content="IDR 1,000,000" />
+          <MainCardWrapper title="Total Income" content="IDR 13,000,000" />
+          <MainCardWrapper title="Total Expense" content="IDR 12,000,000" />
+          <MainCardWrapper title="Total Balance" content="IDR 15,000,000" />
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-10">
+          <Card className="col-span-3">
+            <CardHeader>
+              <CardTitle>Overview</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <ChartPieDonutText />
+              <ChartBarDefault />
+            </CardContent>
+          </Card>
+          {/* <Card className="col-span-2">
+            <CardHeader>
+              <CardTitle>Expense by Category</CardTitle>
+              <CardDescription>January - June 2024</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <MainCardWrapper title="Total Expense" content="IDR 12,000,000" />
+              <MainCardWrapper title="Total Income" content="IDR 13,000,000" />
+              <MainCardWrapper title="Total Savings" content="IDR 1,000,000" />
+              <MainCardWrapper title="Total Balance" content="IDR 15,000,000" />
+            </CardContent>
+          </Card> */}
+          <Card className="col-span-7">
+            <CardHeader>
+              <CardTitle>Transactions History</CardTitle>
+              <CardDescription>You made 265 transactions this month.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <DataTable columns={columns} data={dataTableData} />
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export default DashboardPage;

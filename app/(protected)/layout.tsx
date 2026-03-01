@@ -1,15 +1,9 @@
-"use client"
-
 const ProtectedLayout = ({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) => {
-  return (
-    <div>
-      {children}
-    </div>
-  );
-}
+  return <>{children}</>;
+};
 
 export default ProtectedLayout;
